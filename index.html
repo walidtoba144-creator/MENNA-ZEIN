@@ -7,68 +7,315 @@
 <title>MENNA & ZEIN AI</title>
 <style>
 *{box-sizing:border-box}
-body{
-margin:0;background:#101018;color:white;
-font-family:Arial,sans-serif;text-align:center
-}
-header{padding:35px 15px;background:#191927}
-h1{color:#e8bd70;font-size:32px}
-main{padding:45px 15px}
-button{
-background:#d6a85e;color:#101018;border:0;
-padding:15px 28px;border-radius:10px;
-font-size:18px;cursor:pointer;margin:10px
-}
-section{display:none;padding:30px 15px}
-section.active{display:block}
-.movie{
-background:#191927;border:1px solid #d6a85e;
-border-radius:12px;padding:25px;margin:20px auto;
-max-width:450px
-}
-footer{padding:25px;color:#aaa}
+body{margin:0;background:#101018;color:white;font-family:Arial,sans-serif}
+header{text-align:center;padding:25px 12px;background:#191927;border-bottom:1px solid #d6a85e}
+h1,h2{color:#e8bd70}
+header p{color:#ccc}
+nav{display:flex;flex-wrap:wrap;justify-content:center;gap:7px;padding:12px;background:#191927}
+button{border:0;border-radius:9px;padding:12px;background:#d6a85e;color:#101018;font-weight:bold;cursor:pointer}
+nav button{background:#292838;color:white}
+nav button.active{background:#d6a85e;color:#101018}
+main{max-width:850px;margin:auto;padding:15px}
+.page{display:none}
+.page.active{display:block}
+.card{background:#191927;border:1px solid #393444;border-radius:13px;padding:16px;margin:12px 0}
+.grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:10px}
+.menu{min-height:95px;font-size:16px;background:#211f2c;color:#e8bd70;border:1px solid #8d7043}
+label{display:block;margin:14px 0 6px;color:#e8bd70}
+input,textarea,select{width:100%;padding:12px;border-radius:8px;border:1px solid #66543c;background:#101018;color:white;font-size:16px}
+textarea{min-height:100px;resize:vertical}
+.action{width:100%;margin-top:15px;font-size:16px}
+.item{padding:13px;background:#292838;border-radius:9px;margin:9px 0;overflow-wrap:anywhere}
+.item button{margin:5px}
+small{color:#aaa;line-height:1.8}
+footer{text-align:center;padding:25px;color:#aaa}
+@media(max-width:450px){.grid{grid-template-columns:1fr}}
 </style>
 </head>
 <body>
 
 <header>
-<h1>MENNA & ZEIN</h1>
-<p>عالم الأفلام والمسلسلات بالذكاء الاصطناعي</p>
+<h1>MENNA & ZEIN AI</h1>
+<p>منصتك لصناعة الأفلام والمسلسلات بالذكاء الاصطناعي</p>
 </header>
 
-<main id="home">
-<h2>مرحباً بك في عالمنا</h2>
-<p>اصنع قصتك وشاهد عالمك السينمائي.</p>
-<button id="watchButton">ابدأ المشاهدة</button>
-</main>
+<nav>
+<button class="active" onclick="showPage('home',this)">الرئيسية</button>
+<button onclick="showPage('create',this)">عمل جديد</button>
+<button onclick="showPage('story',this)">القصة</button>
+<button onclick="showPage('characters',this)">الشخصيات</button>
+<button onclick="showPage('scenes',this)">المشاهد</button>
+<button onclick="showPage('library',this)">مكتبتي</button>
+<button onclick="showPage('settings',this)">الإعدادات</button>
+</nav>
 
-<section id="watch">
-<h2>مكتبة المشاهدة</h2>
-<div class="movie">
-<h3>أعمال MENNA & ZEIN</h3>
-<p>ستظهر هنا الأفلام والمسلسلات التي تضيفها إلى مكتبتك.</p>
+<main>
+
+<section id="home" class="page active">
+<div class="card">
+<h2>مرحباً بك في عالم السينما</h2>
+<p>ابدأ صناعة فيلمك أو مسلسلك الخاص.</p>
 </div>
-<button id="backButton">العودة للرئيسية</button>
+<div class="grid">
+<button class="menu" onclick="showPage('create')">🎬<br>صناعة فيلم أو مسلسل</button>
+<button class="menu" onclick="showPage('story')">📖<br>كتابة القصة والسيناريو</button>
+<button class="menu" onclick="showPage('characters')">👥<br>إنشاء الشخصيات</button>
+<button class="menu" onclick="showPage('scenes')">🎥<br>إعداد المشاهد</button>
+<button class="menu" onclick="showPage('library')">📚<br>أعمالي المحفوظة</button>
+<button class="menu" onclick="showPage('settings')">⚙️<br>إعدادات الإنتاج</button>
+</div>
 </section>
 
-<footer>MENNA & ZEIN AI</footer>
+<section id="create" class="page">
+<div class="card">
+<h2>🎬 إنشاء عمل جديد</h2>
+<label>اسم الفيلم أو المسلسل</label>
+<input id="projectName" placeholder="اكتب اسم العمل">
+<label>نوع العمل</label>
+<select id="projectType">
+<option>فيلم</option><option>مسلسل</option>
+<option>مسلسل قصير</option><option>فيلم قصير</option>
+</select>
+<label>نوع القصة</label>
+<select id="genre">
+<option>دراما</option><option>رومانسي</option>
+<option>كوميدي</option><option>أكشن</option>
+<option>تشويق وغموض</option><option>اجتماعي</option>
+<option>خيال علمي</option><option>تاريخي</option>
+</select>
+<label>مدة العمل</label>
+<select id="duration">
+<option>قصير</option><option>10 دقائق</option>
+<option>20 دقيقة</option><option>30 دقيقة</option>
+<option>ساعة</option><option>أكثر من ساعة</option>
+<option>حسب الاختيار</option>
+</select>
+<label>عدد الحلقات</label>
+<input id="episodes" type="number" min="1" placeholder="مثلاً 10">
+<label>لغة العمل</label>
+<select id="language">
+<option>العربية</option><option>المصرية</option>
+<option>الإنجليزية</option><option>الفرنسية</option>
+<option>كل اللغات</option>
+</select>
+<button class="action" onclick="saveProject()">حفظ بيانات العمل</button>
+</div>
+</section>
+
+<section id="story" class="page">
+<div class="card">
+<h2>📖 كتابة القصة والسيناريو</h2>
+<label>عنوان القصة</label>
+<input id="storyTitle" placeholder="عنوان القصة">
+<label>ملخص القصة</label>
+<textarea id="storySummary" placeholder="اكتب فكرة العمل والأحداث الرئيسية"></textarea>
+<label>تفاصيل السيناريو والحوار</label>
+<textarea id="script" placeholder="اكتب المشاهد والحوار بين الشخصيات"></textarea>
+<label>نهاية العمل</label>
+<select id="ending">
+<option>نهاية سعيدة</option><option>نهاية حزينة</option>
+<option>نهاية مفاجئة</option><option>نهاية مفتوحة</option>
+</select>
+<button class="action" onclick="saveStory()">حفظ القصة</button>
+</div>
+</section>
+
+<section id="characters" class="page">
+<div class="card">
+<h2>👥 إنشاء الشخصيات</h2>
+<label>اسم الشخصية</label>
+<input id="characterName" placeholder="اسم الشخصية">
+<label>دور الشخصية</label>
+<select id="characterRole">
+<option>البطل</option><option>البطلة</option>
+<option>شخصية رئيسية</option><option>شخصية مساعدة</option>
+<option>شخصية شريرة</option>
+</select>
+<label>العمر التمثيلي</label>
+<input id="characterAge" type="number" placeholder="العمر">
+<label>وصف الشخصية</label>
+<textarea id="characterDescription" placeholder="اكتب صفات الشخصية وطريقة كلامها"></textarea>
+<button class="action" onclick="saveCharacter()">إضافة الشخصية</button>
+</div>
+</section>
+
+<section id="scenes" class="page">
+<div class="card">
+<h2>🎥 إعداد المشاهد</h2>
+<label>عنوان المشهد</label>
+<input id="sceneName" placeholder="مثلاً: اللقاء الأول">
+<label>مكان المشهد</label>
+<input id="scenePlace" placeholder="المنزل أو الشارع أو غيره">
+<label>الشخصيات الموجودة</label>
+<input id="sceneCharacters" placeholder="أسماء الشخصيات">
+<label>وصف المشهد</label>
+<textarea id="sceneDescription" placeholder="اكتب تفاصيل المشهد وما يحدث فيه"></textarea>
+<label>الحوار</label>
+<textarea id="sceneDialogue" placeholder="اكتب الحوار بين الشخصيات"></textarea>
+<button class="action" onclick="saveScene()">حفظ المشهد</button>
+</div>
+</section>
+
+<section id="library" class="page">
+<div class="card">
+<h2>📚 مكتبتي وأعمالي</h2>
+<div id="libraryContent">لم تضف أعمالاً بعد.</div>
+</div>
+</section>
+
+<section id="settings" class="page">
+<div class="card">
+<h2>⚙️ إعدادات الإنتاج</h2>
+<label>أسلوب الصورة</label>
+<select id="visualStyle">
+<option>واقعي سينمائي</option>
+<option>كرتوني</option>
+<option>أنمي</option>
+<option>وثائقي</option>
+</select>
+<label>نوع الصوت</label>
+<select id="voiceStyle">
+<option>أصوات طبيعية</option>
+<option>أصوات رجالية</option>
+<option>أصوات نسائية</option>
+<option>بدون صوت</option>
+</select>
+<label>جودة الفيديو المطلوبة</label>
+<select id="videoQuality">
+<option>عادية</option><option>عالية</option><option>عالية جداً</option>
+</select>
+<button class="action" onclick="saveSettings()">حفظ الإعدادات</button>
+<p><small>إعدادات الإنتاج تحفظ اختياراتك داخل المتصفح.</small></p>
+</div>
+</section>
+
+</main>
+
+<footer>MENNA & ZEIN AI © 2026</footer>
 
 <script>
-const home = document.getElementById("home");
-const watch = document.getElementById("watch");
-
-document.getElementById("watchButton").addEventListener("click", function(){
-home.style.display = "none";
-watch.classList.add("active");
+function showPage(id,btn){
+document.querySelectorAll('.page').forEach(p=>p.classList.remove('active'));
+document.getElementById(id).classList.add('active');
+document.querySelectorAll('nav button').forEach(b=>b.classList.remove('active'));
+if(btn)btn.classList.add('active');
+if(id==='library')renderLibrary();
 window.scrollTo(0,0);
-});
+}
 
-document.getElementById("backButton").addEventListener("click", function(){
-watch.classList.remove("active");
-home.style.display = "block";
-window.scrollTo(0,0);
+function readStore(key){
+try{return JSON.parse(localStorage.getItem(key)||'[]')}
+catch(e){return []}
+}
+
+function addItem(key,item){
+const items=readStore(key);
+items.push(item);
+localStorage.setItem(key,JSON.stringify(items));
+alert('تم الحفظ بنجاح');
+}
+
+function val(id){
+return document.getElementById(id).value.trim();
+}
+
+function saveProject(){
+if(!val('projectName')){
+alert('اكتب اسم العمل أولاً');
+return;
+}
+addItem('mz_projects',{
+name:val('projectName'),
+type:val('projectType'),
+genre:val('genre'),
+duration:val('duration'),
+episodes:val('episodes'),
+language:val('language')
 });
+}
+
+function saveStory(){
+if(!val('storyTitle')&&!val('storySummary')&&!val('script')){
+alert('اكتب تفاصيل القصة أولاً');
+return;
+}
+addItem('mz_stories',{
+title:val('storyTitle'),
+summary:val('storySummary'),
+script:val('script'),
+ending:val('ending')
+});
+}
+
+function saveCharacter(){
+if(!val('characterName')){
+alert('اكتب اسم الشخصية أولاً');
+return;
+}
+addItem('mz_characters',{
+name:val('characterName'),
+role:val('characterRole'),
+age:val('characterAge'),
+description:val('characterDescription')
+});
+}
+
+function saveScene(){
+if(!val('sceneName')&&!val('sceneDescription')){
+alert('اكتب عنوان المشهد أو وصفه');
+return;
+}
+addItem('mz_scenes',{
+name:val('sceneName'),
+place:val('scenePlace'),
+characters:val('sceneCharacters'),
+description:val('sceneDescription'),
+dialogue:val('sceneDialogue')
+});
+}
+
+function saveSettings(){
+const settings={
+visualStyle:val('visualStyle'),
+voiceStyle:val('voiceStyle'),
+videoQuality:val('videoQuality')
+};
+localStorage.setItem('mz_settings',JSON.stringify(settings));
+alert('تم حفظ إعدادات الإنتاج');
+}
+
+function safeText(value){
+return String(value||'').replace(/[&<>"']/g,function(c){
+return {'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c];
+});
+}
+
+function renderLibrary(){
+const box=document.getElementById('libraryContent');
+const groups=[
+['الأفلام والمسلسلات','mz_projects','name'],
+['القصص','mz_stories','title'],
+['الشخصيات','mz_characters','name'],
+['المشاهد','mz_scenes','name']
+];
+let html='';
+groups.forEach(group=>{
+const items=readStore(group[1]);
+html+='<h3 style="color:#e8bd70">'+group[0]+'</h3>';
+if(!items.length){
+html+='<p>لا توجد عناصر محفوظة حتى الآن.</p>';
+}else{
+items.forEach(item=>{
+html+='<div class="item"><strong>'+safeText(item[group[2]]||'بدون عنوان')+'</strong>';
+if(item.type)html+='<p>'+safeText(item.type)+' - '+safeText(item.genre)+'</p>';
+if(item.summary)html+='<p>'+safeText(item.summary)+'</p>';
+if(item.description)html+='<p>'+safeText(item.description)+'</p>';
+html+='</div>';
+});
+}
+});
+box.innerHTML=html;
+}
 </script>
-
 </body>
 </html>
