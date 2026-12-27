@@ -1,3 +1,4 @@
+
 <!DOCTYPE html>
 <html lang="ar" dir="rtl">
 <head>
@@ -36,23 +37,42 @@
       display: none;
       padding: 30px 15px;
     }
+    #watch.open {
+      display: block;
+    }
   </style>
 </head>
 <body>
+
   <header>
     <h1>MENNA & ZEIN</h1>
     <p>عالم الأفلام والمسلسلات بالذكاء الاصطناعي</p>
   </header>
+
   <main>
     <h2>مرحباً بك في عالمنا</h2>
     <p>اكتشف عالماً جديداً من الإبداع والسينما.</p>
-    <button onclick="document.getElementById('watch').style.display='block'; document.getElementById('watch').scrollIntoView({behavior:'smooth'});">
+
+    <button type="button" id="watchButton">
       ابدأ المشاهدة
     </button>
   </main>
+
   <section id="watch">
     <h2>قريباً على MENNA & ZEIN</h2>
     <p>سيتم إضافة الأفلام والمسلسلات قريباً.</p>
   </section>
+
+  <script>
+    document.getElementById("watchButton").addEventListener("click", function () {
+      const section = document.getElementById("watch");
+      section.classList.add("open");
+      section.scrollIntoView({
+        behavior: "smooth",
+        block: "start"
+      });
+    });
+  </script>
+
 </body>
 </html>
